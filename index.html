@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MovieBooker MVP</title>
+
+
+    <!-- Preconnect to external domains for faster loading -->
+    <link rel="preconnect" href="https://api.themoviedb.org">
+    <link rel="preconnect" href="https://image.tmdb.org">
+    <link rel="dns-prefetch" href="https://api.themoviedb.org">
+    <link rel="dns-prefetch" href="https://image.tmdb.org">
+    <link rel="preconnect" href="https://via.placeholder.com">
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <header>
+        <nav>
+            <div class="nav-left">
+                <a href="#" id="nav-home">CineVerse</a>
+            </div>
+            <div class="nav-center">
+                <form id="search-form">
+                    <input type="text" id="search-input" placeholder="Search for a movie title..." required>
+                    <button type="submit">Search</button>
+                </form>
+            </div>
+            <div class="nav-right">
+                <button id="nav-my-tickets" class="nav-btn-auth" style="display: none;">My Tickets</button>
+                <button id="nav-login" class="nav-btn-no-auth">Login / Sign Up</button>
+                <button id="nav-logout" class="nav-btn-auth" style="display: none;">Logout</button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+
+        <section id="page-home" data-page>
+            <h2>Featured Movies</h2>
+            <div id="movie-grid" class="movie-grid-container">
+            </div>
+        </section>
+
+        <section id="page-details" data-page>
+            <button id="back-to-home-btn">&larr; Back to list</button>
+            <div id="movie-detail-content">
+            </div>
+        </section>
+
+        <section id="page-seat-selection" data-page>
+            <h2>Select Your Seats</h2>
+            <div class="seat-page-header">
+                <div id="date-selector" class="date-selector"></div>
+            </div>
+            <div class="seat-selection-wrapper">
+                <div class="showtime-selector">
+                    <h3>Showtime</h3>
+                    <div id="showtime-buttons"></div>
+                </div>
+                <div class="screen-ui">
+                    <div class="screen-legend">
+                        <div><span class="seat-example available"></span> Available</div>
+                        <div><span class="seat-example selected"></span> Selected</div>
+                        <div><span class="seat-example booked"></span> Booked</div>
+                    </div>
+                    <div class="screen-bar">SCREEN</div>
+                    <div id="seat-map-container">
+                    </div>
+                </div>
+                <div id="booking-summary">
+                    <h3>Booking Summary</h3>
+                    <p>Movie: <strong id="summary-movie-title">...</strong></p>
+                    <p>Date: <strong id="summary-date">Not selected</strong></p>
+                    <p>Time: <strong id="summary-time">Not selected</strong></p>
+                    <p>Seats: <span id="summary-seat-count">0</span></p>
+                    <p>Total: $<span id="summary-total-price">0.00</span></p>
+                    <button id="proceed-to-payment-btn" class="btn-primary" disabled>Proceed to Payment</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="page-payment" data-page>
+            <button id="back-to-seats-btn">&larr; Back to seats</button>
+            <h2>Payment</h2>
+            <form id="payment-form">
+                <div class="form-group">
+                    <label for="card-name">Name on Card</label>
+                    <input type="text" id="card-name" placeholder="Enter name on card" required>
+                </div>
+                <div class="form-group">
+                    <label for="card-number">Card Number</label>
+                    <input type="text" id="card-number" placeholder="Eg: 5631 931 7457 8462" required>
+                </div>
+                <button type="submit" class="btn-primary">Confirm Booking</button>
+            </form>
+        </section>
+
+        <section id="page-my-tickets" data-page>
+            <h2>My Bookings</h2>
+            <p style="background: #f0f8ff; padding: 10px; border-radius: 5px; margin-bottom: 20px;">
+                <strong>Your User ID:</strong> <span id="display-numeric-user-id"
+                    style="color: #007bff; font-weight: bold;">Loading...</span>
+                <br><small style="color: #666;">Share this ID with others to receive ticket transfers</small>
+            </p>
+            <div id="my-bookings-list">
+            </div>
+        </section>
+
+        <section id="page-auth" data-page>
+            <div class="auth-container">
+                <form id="login-form" class="auth-form">
+                    <h3>Login</h3>
+                    <div class="form-group">
+                        <label for="login-email">Email</label>
+                        <input type="email" id="login-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">Password</label>
+                        <input type="password" id="login-password" required>
+                    </div>
+                    <button type="submit" class="btn-primary">Login</button>
+                    <p class="auth-toggle">Need an account? <a href="#" id="show-signup-link">Sign Up</a></p>
+                </form>
+
+                <form id="signup-form" class="auth-form" style="display: none;">
+                    <h3>Sign Up</h3>
+                    <div class="form-group">
+                        <label for="signup-email">Email</label>
+                        <input type="email" id="signup-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signup-password">Password (min. 6 chars)</label>
+                        <input type="password" id="signup-password" required>
+                    </div>
+                    <button type="submit" class="btn-primary">Sign Up</button>
+                    <p class="auth-toggle">Have an account? <a href="#" id="show-login-link">Login</a></p>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <div id="trailer-modal" class="trailer-modal">
+        <div class="trailer-modal-content">
+            <button id="close-trailer-modal" class="trailer-close-btn">&times;</button>
+            <div id="trailer-player-container" class="trailer-container-frame"></div>
+        </div>
+    </div>
+
+    <div id="loader-modal" style="display: none;">
+        <div class="loader-spinner"></div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app.js" type="module"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth.js" type="module"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore.js" type="module"></script>
+
+    <script src="app.js" type="module"></script>
+
+
+</body>
+
+</html>
